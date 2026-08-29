@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}BookHaven | Orders{% endblock %}
+{% block content %}
+<h1>Orders</h1>
+<table>
+  <thead>
+    <tr><th>#</th><th>Customer</th><th>Book</th><th>Qty</th><th>Total</th><th>Placed</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td class="title">{{ o.customer }}</td>
+      <td>{{ o.title }} <span style="color:#718096">by {{ o.author }}</span></td>
+      <td>{{ o.quantity }}</td>
+      <td>${{ "%.2f"|format(o.total) }}</td>
+      <td>{{ o.created_at.strftime('%d %b %Y %H:%M') }}</td>
+      <td class="actions">
+        <form class="inline" method="post" action="{{ url_for('order_delete', order_id=o.id) }}"
+              onsubmit="return confirm('Cancel order #{{ o.id }} and return stock?');">
+          <button class="btn btn-red" type="submit">cancel</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="empty">No orders yet. Place the first one below.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="toolbar">
+  <a class="btn btn-green" href="{{ url_for('order_new') }}">Place an order</a>
+</div>
+{% endblock %}

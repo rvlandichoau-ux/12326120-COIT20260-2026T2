@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}BookHaven | Place an order{% endblock %}
+{% block content %}
+<h1>Place an order</h1>
+<form class="form" method="post">
+  <label>Customer name <input name="customer" value="{{ form.customer or '' }}" required maxlength="120"></label>
+  <label>Book
+    <select name="book_id" required>
+      <option value="">Choose a title</option>
+      {% for b in books %}
+      <option value="{{ b.id }}" {% if form.book_id|string == b.id|string %}selected{% endif %}>
+        {{ b.title }} ({{ b.author }}) - ${{ "%.2f"|format(b.price) }} - {{ b.stock }} in stock
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Quantity <input name="quantity" type="number" min="1" step="1" value="{{ form.quantity or 1 }}" required></label>
+  <div class="actions">
+    <button class="btn btn-green" type="submit">Place order</button>
+    <a class="btn btn-ghost" href="{{ url_for('orders') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

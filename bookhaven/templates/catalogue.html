@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}BookHaven | Catalogue{% endblock %}
+{% block content %}
+<h1>All Books</h1>
+<table>
+  <thead>
+    <tr><th>Title</th><th>Author</th><th>Genre</th><th>Price</th><th>Stock</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td class="title">{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.genre }}</td>
+      <td>${{ "%.2f"|format(b.price) }}</td>
+      <td {% if b.stock <= 5 %}class="low"{% endif %}>{{ b.stock }}</td>
+      <td class="actions">
+        <a class="btn btn-teal" href="{{ url_for('book_edit', book_id=b.id) }}">edit</a>
+        <form class="inline" method="post" action="{{ url_for('book_delete', book_id=b.id) }}"
+              onsubmit="return confirm('Delete {{ b.title|e }} from the catalogue?');">
+          <button class="btn btn-red" type="submit">delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="empty">The catalogue is empty. Add the first book below.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="toolbar">
+  <a class="btn btn-green" href="{{ url_for('book_new') }}">Add a new book</a>
+</div>
+{% endblock %}

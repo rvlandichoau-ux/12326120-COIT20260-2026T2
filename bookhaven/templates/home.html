@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}BookHaven | Home{% endblock %}
+{% block content %}
+<h1>Welcome to BookHaven</h1>
+<p class="lead">New and second-hand books, with live stock and order tracking.</p>
+
+<div class="stats">
+  <div class="stat"><div class="num">{{ stats.n }}</div><div class="lbl">titles in the catalogue</div></div>
+  <div class="stat"><div class="num">{{ stats.units }}</div><div class="lbl">copies in stock</div></div>
+  <div class="stat"><div class="num">{{ stats.orders }}</div><div class="lbl">orders placed</div></div>
+</div>
+
+<div class="toolbar">
+  <a class="btn btn-green" href="{{ url_for('catalogue') }}">Browse the catalogue</a>
+  <a class="btn btn-ghost" href="{{ url_for('orders') }}">View orders</a>
+</div>
+{% endblock %}
