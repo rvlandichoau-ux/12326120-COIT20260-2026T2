@@ -55,7 +55,7 @@ def load_db_config():
     ssm = boto3.client("ssm", region_name=AWS_REGION)
     names = [f"{SSM_PREFIX}/{k}" for k in ("host", "name", "username", "password")]
     last_err = None
-    for attempt in range(10):
+    for attempt in range(3):
         try:
             resp = ssm.get_parameters(Names=names, WithDecryption=True)
             values = {p["Name"].rsplit("/", 1)[-1]: p["Value"] for p in resp["Parameters"]}
@@ -72,8 +72,8 @@ def load_db_config():
         except Exception as exc:  # noqa: BLE001
             last_err = exc
             log.warning("SSM fetch attempt %d failed: %s", attempt + 1, exc)
-            time.sleep(3)
-    raise RuntimeError(f"Could not load DB configuration: {last_err}")
+            time.sleep(2)
+    raise RuntimeError(f"Could not load DB configuration from SSM: {last_err}")
 
 
 DB = None
@@ -97,15 +97,7 @@ def get_conn():
 
 def init_db():
     """Create tables and seed sample data. Safe to run on every instance."""
-    for attempt in range(20):
-        try:
-            conn = get_conn()
-            break
-        except Exception as exc:  # noqa: BLE001
-            log.warning("DB not ready (attempt %d): %s", attempt + 1, exc)
-            time.sleep(6)
-    else:
-        raise RuntimeError("Database never became reachable")
+    conn = get_conn()
 
     with conn.cursor() as cur:
         cur.execute(
@@ -370,8 +362,32 @@ def server_error(_):
     return render_template("error.html", code=500, message="Something went wrong on the server."), 500
 
 
-# Initialise the schema when the module is imported by gunicorn.
-init_db()
+# ---------------------------------------------------------------------------
+# Lazy database initialisation. /health never depends on the database, so a
+# database problem never takes a web server out of the load balancer; instead
+# the page reports what went wrong.
+# ---------------------------------------------------------------------------
+
+_db_ready = False
+
+
+@app.before_request
+def ensure_database():
+    global _db_ready
+    if _db_ready or request.path.startswith(("/health", "/static")):
+        return None
+    try:
+        init_db()
+        _db_ready = True
+        return None
+    except Exception as exc:  # noqa: BLE001
+        log.error("Database initialisation failed: %s", exc)
+        return render_template(
+            "error.html",
+            code=503,
+            message="The catalogue database is not available yet.",
+            detail=str(exc),
+        ), 503
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)), debug=False)
