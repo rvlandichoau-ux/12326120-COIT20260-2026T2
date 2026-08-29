@@ -117,3 +117,6 @@ form.inline { display: inline; }
   padding: 10px 24px;
 }
 .footer code { color: #fff; }
+
+/* Error detail */
+.detail { background: #f7fafc; border: 1px solid var(--grey-line); border-radius: 4px; padding: 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; }

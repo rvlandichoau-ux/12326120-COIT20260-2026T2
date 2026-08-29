@@ -3,5 +3,6 @@
 {% block content %}
 <h1>{{ code }}</h1>
 <p class="lead">{{ message }}</p>
+{% if detail %}<pre class="detail">{{ detail }}</pre>{% endif %}
 <div class="toolbar"><a class="btn btn-green" href="{{ url_for('home') }}">Back to home</a></div>
 {% endblock %}
