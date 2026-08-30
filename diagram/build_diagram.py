@@ -18,16 +18,23 @@ from diagrams.aws.integration import SNS
 from diagrams.aws.compute import LambdaFunction
 
 graph_attr = {
-    "fontsize": "22",
+    "fontsize": "34",
     "fontname": "Helvetica",
     "bgcolor": "white",
-    "pad": "0.4",
+    "pad": "0.5",
     "splines": "ortho",
-    "nodesep": "0.6",
-    "ranksep": "0.9",
+    "nodesep": "1.7",
+    "ranksep": "1.2",
+    "dpi": "200",
 }
-node_attr = {"fontsize": "12", "fontname": "Helvetica"}
-edge_attr = {"fontsize": "11", "fontname": "Helvetica"}
+node_attr = {
+    "fontsize": "20",
+    "fontname": "Helvetica",
+    "width": "1.3",
+    "height": "1.3",
+    "fixedsize": "true",
+}
+edge_attr = {"fontsize": "18", "fontname": "Helvetica"}
 
 with Diagram(
     "BookHaven: AWS Proof-of-Concept Architecture",
@@ -41,28 +48,28 @@ with Diagram(
 ):
     users = Users("Customers &\nstaff (internet)")
 
-    with Cluster("AWS Cloud \u2014 us-east-1"):
+    with Cluster("AWS Cloud: us-east-1", graph_attr={"fontsize": "22", "fontname": "Helvetica"}):
         igw = InternetGateway("Internet\nGateway")
 
-        with Cluster("VPC 10.0.0.0/16"):
+        with Cluster("VPC 10.0.0.0/16", graph_attr={"fontsize": "20", "fontname": "Helvetica"}):
 
-            with Cluster("Public subnets (2 AZs)"):
+            with Cluster("Public subnets (2 AZs)", graph_attr={"fontsize": "18", "fontname": "Helvetica"}):
                 alb = ELB("Application\nLoad Balancer")
                 nat = NATGateway("NAT Gateway")
 
-            with Cluster("Private app subnets (2 AZs)"):
+            with Cluster("Private app subnets (2 AZs)", graph_attr={"fontsize": "18", "fontname": "Helvetica"}):
                 asg = EC2AutoScaling(
                     "Auto Scaling Group\nEC2 t3.micro\nmin 2 / max 4"
                 )
 
-            with Cluster("Isolated DB subnets (2 AZs)\nno internet route"):
+            with Cluster("Isolated DB subnets (2 AZs)\nno internet route", graph_attr={"fontsize": "18", "fontname": "Helvetica"}):
                 rds = RDS("RDS MySQL 8\ndb.t3.micro\nsingle-AZ")
 
-            with Cluster("Config & monitoring"):
+            with Cluster("Config & monitoring", graph_attr={"fontsize": "18", "fontname": "Helvetica"}):
                 ssm = SystemsManagerParameterStore(
                     "SSM Parameter Store\nDB config +\nSecureString password"
                 )
-                lam = LambdaFunction("Lambda\n(writes SecureString)")
+                lam = LambdaFunction("Lambda\n(writes password)")
                 cw = Cloudwatch("CloudWatch\nAlarms")
                 sns = SNS("SNS\nnotifications")
 

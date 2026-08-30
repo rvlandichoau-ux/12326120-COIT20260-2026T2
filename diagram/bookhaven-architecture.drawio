@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="bookhaven-architecture" name="BookHaven Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="BookHaven: AWS Proof-of-Concept Architecture" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="240" y="10" width="420" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Users -->
+        <mxCell id="users" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.users;" vertex="1" parent="1">
+          <mxGeometry x="410" y="50" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="usersLabel" value="Customers &amp; staff" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="370" y="98" width="128" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Cloud outer container (background only, not a real container) -->
+        <mxCell id="cloudBox" value="AWS Cloud: us-east-1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#F2F8FC;strokeColor=#232F3E;dashed=1;fontSize=13;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="820" height="1080" as="geometry" />
+        </mxCell>
+
+        <!-- Internet Gateway -->
+        <mxCell id="igw" value="" style="sketch=0;outlineConnect=0;fontColor=#8C4FFF;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="1">
+          <mxGeometry x="410" y="185" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="igwLabel" value="Internet Gateway" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="370" y="233" width="128" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- VPC container -->
+        <mxCell id="vpcBox" value="VPC 10.0.0.0/16" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#F2F6E8;strokeColor=#7AA116;dashed=0;fontSize=12;fontStyle=1;fontColor=#7AA116;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="740" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- Public subnets -->
+        <mxCell id="pubBox" value="Public subnets (2 Availability Zones)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#E8F6E8;strokeColor=#248814;dashed=0;fontSize=11;fontStyle=1;fontColor=#248814;" vertex="1" parent="1">
+          <mxGeometry x="110" y="320" width="680" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="" style="sketch=0;outlineConnect=0;fontColor=#8C4FFF;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" vertex="1" parent="1">
+          <mxGeometry x="240" y="370" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="albLabel" value="Application Load Balancer" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="190" y="418" width="148" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="" style="sketch=0;outlineConnect=0;fontColor=#8C4FFF;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="1">
+          <mxGeometry x="560" y="370" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="natLabel" value="NAT Gateway" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="520" y="418" width="128" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Private app subnets -->
+        <mxCell id="appBox" value="Private application subnets (2 Availability Zones)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#E6F2F8;strokeColor=#147EBA;dashed=0;fontSize=11;fontStyle=1;fontColor=#147EBA;" vertex="1" parent="1">
+          <mxGeometry x="110" y="500" width="680" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="asg" value="" style="sketch=0;outlineConnect=0;fontColor=#ED7100;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.auto_scaling2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="550" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="asgLabel" value="Auto Scaling Group&#10;EC2 t3.micro&#10;min 2 / max 4" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="340" y="598" width="168" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Isolated DB subnets -->
+        <mxCell id="dbBox" value="Isolated database subnets (2 AZs) - no internet route" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#E6F2F8;strokeColor=#147EBA;dashed=0;fontSize=11;fontStyle=1;fontColor=#147EBA;" vertex="1" parent="1">
+          <mxGeometry x="110" y="710" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rds" value="" style="sketch=0;outlineConnect=0;fontColor=#3B48CC;gradientColor=none;fillColor=#3B48CC;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds_instance;" vertex="1" parent="1">
+          <mxGeometry x="200" y="760" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="rdsLabel" value="RDS MySQL 8&#10;db.t3.micro, single-AZ" style="text;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="140" y="808" width="168" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Config and monitoring -->
+        <mxCell id="cfgBox" value="Config and monitoring" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#F2F6E8;strokeColor=#7AA116;dashed=0;fontSize=11;fontStyle=1;fontColor=#7AA116;" vertex="1" parent="1">
+          <mxGeometry x="470" y="710" width="320" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="" style="sketch=0;outlineConnect=0;fontColor=#ED7100;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.systems_manager;" vertex="1" parent="1">
+          <mxGeometry x="500" y="750" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ssmLabel" value="SSM Parameter Store&#10;(host/name/user + SecureString password)" style="text;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="480" y="798" width="90" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="" style="sketch=0;outlineConnect=0;fontColor=#ED7100;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" vertex="1" parent="1">
+          <mxGeometry x="650" y="750" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lambdaLabel" value="Lambda&#10;(writes SecureString)" style="text;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="620" y="798" width="106" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" value="" style="sketch=0;outlineConnect=0;fontColor=#E7157B;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="880" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cwLabel" value="CloudWatch Alarms" style="text;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="928" width="106" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="" style="sketch=0;outlineConnect=0;fontColor=#E7157B;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_notification_service;" vertex="1" parent="1">
+          <mxGeometry x="650" y="880" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="snsLabel" value="SNS notifications" style="text;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="620" y="928" width="106" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- IAM role -->
+        <mxCell id="role" value="" style="sketch=0;outlineConnect=0;fontColor=#DD344C;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;" vertex="1" parent="1">
+          <mxGeometry x="620" y="550" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="roleLabel" value="LabRole / LabInstanceProfile" style="text;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="580" y="598" width="128" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="HTTP :80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#D85A30;" edge="1" parent="1" source="users" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D85A30;" edge="1" parent="1" source="igw" target="alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="HTTP :8080" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#185FA5;" edge="1" parent="1" source="alb" target="asg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="MySQL :3306" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#3B6D11;" edge="1" parent="1" source="asg" target="rds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="reads config" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;fontSize=10;strokeColor=#5F5E5A;" edge="1" parent="1" source="asg" target="ssm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="writes SecureString" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;fontSize=10;strokeColor=#5F5E5A;" edge="1" parent="1" source="lambda" target="ssm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="outbound only" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#854F0B;" edge="1" parent="1" source="asg" target="nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#854F0B;" edge="1" parent="1" source="nat" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=1 2;fontSize=10;strokeColor=#888780;" edge="1" parent="1" source="asg" target="cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#993556;" edge="1" parent="1" source="cw" target="sns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="attached to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=1 2;fontSize=10;strokeColor=#888780;" edge="1" parent="1" source="role" target="asg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
